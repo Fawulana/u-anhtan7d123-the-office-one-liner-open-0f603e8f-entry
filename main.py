@@ -20,9 +20,8 @@ def main() -> None:
     # Self-check the gate before writing: 1-280 chars, single line.
     assert 1 <= len(JOKE) <= 280, "joke out of gate range"
     assert "\n" not in JOKE, "joke must be a single line"
-    output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
-    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
-    with open(output_path, "w", encoding="utf-8", newline="") as f:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(JOKE)
 
 
